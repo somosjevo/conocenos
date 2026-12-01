@@ -3,29 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <!-- ============================================================
-       TÍTULO DE LA PESTAÑA DEL NAVEGADOR
-       Cambia "Jevo | Velas & Jabones Artesanales" por lo que desees
-       ============================================================ -->
   <link rel="icon" href="images/Documentojevo1.01.png" alt="Logotipo">
   <title>Jevo | Velas & Jabones Artesanales</title>
 
-  <!-- Google Fonts: Cormorant Garamond (títulos elegantes) + Nunito (cuerpo legible) -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet"/>
 
-  <!-- Iconos de Font Awesome (para las redes sociales y detalles) -->
+  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 
   <style>
-    /* ============================================================
-       VARIABLES DE COLOR — Edita aquí para cambiar toda la paleta
-       --verde:     Color principal (nav, acentos, botones)
-       --dorado:    Detalles y hover states
-       --rosado:    Fondo de secciones alternas, badges
-       --crema:     Fondo principal de la página
-       ============================================================ */
     :root {
       --verde:  #5e6136;
       --dorado: #af8c4a;
@@ -40,13 +29,8 @@
       --transicion: 0.35s cubic-bezier(.4,0,.2,1);
     }
 
-    /* ============================================================
-       RESET & BASE
-       ============================================================ */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
-
     body {
       background-color: var(--crema);
       color: #3a3a2e;
@@ -55,16 +39,10 @@
       line-height: 1.75;
       overflow-x: hidden;
     }
-
     img { display: block; width: 100%; }
-
     a { text-decoration: none; color: inherit; }
 
-    /* ============================================================
-       BARRA DE NAVEGACIÓN
-       Para cambiar los links del menú, edita las etiquetas <a>
-       dentro de <nav> en el HTML
-       ============================================================ */
+    /* NAVEGACIÓN */
     header {
       position: fixed;
       top: 0; left: 0;
@@ -76,7 +54,6 @@
       border-bottom: 1px solid rgba(175,140,74,0.2);
       transition: background var(--transicion);
     }
-
     nav {
       max-width: 1200px;
       margin: 0 auto;
@@ -86,8 +63,6 @@
       align-items: center;
       justify-content: space-between;
     }
-
-    /* Logo / nombre del negocio */
     .logo {
       font-family: var(--font-titulo);
       font-size: 2rem;
@@ -95,14 +70,11 @@
       color: var(--verde);
       letter-spacing: 3px;
     }
-
-    /* Links del menú de navegación */
     .nav-links {
       display: flex;
       gap: 2.5rem;
       list-style: none;
     }
-
     .nav-links a {
       font-size: 0.82rem;
       letter-spacing: 2px;
@@ -112,8 +84,6 @@
       position: relative;
       padding-bottom: 4px;
     }
-
-    /* Línea animada debajo de cada link al hacer hover */
     .nav-links a::after {
       content: '';
       position: absolute;
@@ -124,7 +94,6 @@
     }
     .nav-links a:hover::after { width: 100%; }
 
-    /* Botón hamburguesa para móvil (visible solo en pantallas pequeñas) */
     .hamburger {
       display: none;
       flex-direction: column;
@@ -140,17 +109,11 @@
       background: var(--verde);
       transition: var(--transicion);
     }
-    /* Animación al abrir el menú móvil */
     .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
     .hamburger.open span:nth-child(2) { opacity: 0; }
     .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
 
-    /* ============================================================
-       HÉROE — Sección principal (pantalla completa)
-       Cambia el texto de bienvenida y el subtítulo en el HTML
-       Para cambiar la imagen de fondo, modifica background-image
-       o agrega un <img> dentro de .hero-img-wrap
-       ============================================================ */
+    /* HÉROE */
     .hero {
       min-height: 100vh;
       display: grid;
@@ -158,12 +121,10 @@
       align-items: center;
       padding-top: 72px;
     }
-
     .hero-content {
       padding: 6rem 4rem 6rem 6rem;
       animation: fadeUp 1s ease both;
     }
-
     .hero-badge {
       display: inline-block;
       background: var(--rosado);
@@ -176,7 +137,6 @@
       border-radius: 50px;
       margin-bottom: 1.5rem;
     }
-
     .hero-titulo {
       font-family: var(--font-titulo);
       font-size: clamp(3rem, 5vw, 5.5rem);
@@ -185,20 +145,13 @@
       font-weight: 300;
       margin-bottom: 1.5rem;
     }
-
-    .hero-titulo em {
-      font-style: italic;
-      color: var(--dorado);
-    }
-
+    .hero-titulo em { font-style: italic; color: var(--dorado); }
     .hero-sub {
       font-size: 1rem;
       color: #6b6b4e;
       max-width: 420px;
       margin-bottom: 2.5rem;
     }
-
-    /* Botón principal CTA */
     .btn {
       display: inline-block;
       background: var(--verde);
@@ -215,8 +168,6 @@
       border: none;
     }
     .btn:hover { background: var(--dorado); transform: translateY(-2px); }
-
-    /* Botón secundario (outline) */
     .btn-outline {
       background: transparent;
       color: var(--verde);
@@ -225,7 +176,6 @@
     }
     .btn-outline:hover { background: var(--verde); color: var(--crema); }
 
-    /* Panel decorativo derecho del héroe */
     .hero-img-wrap {
       height: 100%;
       min-height: 100vh;
@@ -236,30 +186,22 @@
       align-items: center;
       justify-content: center;
     }
-
-    /* Ornamento decorativo grande */
     .hero-img-wrap::before {
       content: '✦';
       position: absolute;
       font-size: 32rem;
       color: rgba(254,241,222,0.12);
-      top: -6rem;
-      right: -6rem;
+      top: -6rem; right: -6rem;
       pointer-events: none;
     }
-
-    /* Emoji decorativo central (reemplaza con una imagen real si tienes) */
     .hero-icon {
       font-size: 10rem;
       animation: float 4s ease-in-out infinite;
       filter: drop-shadow(0 20px 40px rgba(94,97,54,0.25));
     }
-
-    /* Texto vertical decorativo */
     .hero-vertical-text {
       position: absolute;
-      bottom: 3rem;
-      left: -3.5rem;
+      bottom: 3rem; left: -3.5rem;
       transform: rotate(-90deg);
       font-size: 0.68rem;
       letter-spacing: 4px;
@@ -269,18 +211,13 @@
       white-space: nowrap;
     }
 
-    /* ============================================================
-       FRANJA DE VALORES (debajo del héroe)
-       Agrega o quita <div class="valor-item"> para más valores
-       ============================================================ */
+    /* FRANJA DE VALORES */
     .valores {
       background: var(--verde);
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 0;
     }
-
     .valor-item {
       flex: 1 1 220px;
       padding: 2rem 2.5rem;
@@ -291,23 +228,16 @@
     }
     .valor-item:last-child { border-right: none; }
     .valor-item:hover { background: rgba(175,140,74,0.3); }
-
     .valor-icono { font-size: 1.8rem; margin-bottom: 0.5rem; }
     .valor-titulo { font-family: var(--font-titulo); font-size: 1.2rem; margin-bottom: 0.25rem; }
     .valor-desc { font-size: 0.78rem; opacity: 0.75; letter-spacing: 0.5px; }
 
-    /* ============================================================
-       SECCIÓN: CATÁLOGO DE PRODUCTOS
-       Para AGREGAR un producto: copia un bloque .producto-card
-       Para EDITAR precio/nombre: cambia el texto dentro de la tarjeta
-       Para QUITAR un producto: borra el bloque .producto-card completo
-       ============================================================ */
+    /* CATÁLOGO */
     .seccion {
       max-width: 1200px;
       margin: 0 auto;
       padding: 7rem 2rem;
     }
-
     .seccion-label {
       font-size: 0.72rem;
       letter-spacing: 4px;
@@ -317,7 +247,6 @@
       display: block;
       margin-bottom: 0.75rem;
     }
-
     .seccion-titulo {
       font-family: var(--font-titulo);
       font-size: clamp(2.2rem, 4vw, 3.5rem);
@@ -326,24 +255,19 @@
       line-height: 1.1;
       margin-bottom: 1rem;
     }
-
     .seccion-titulo em { font-style: italic; color: var(--dorado); }
-
     .seccion-desc {
       max-width: 520px;
       font-size: 0.95rem;
       color: #6b6b4e;
       margin-bottom: 3.5rem;
     }
-
-    /* Filtros de categoría (Todos / Velas / Jabones) */
     .filtros {
       display: flex;
       gap: 0.75rem;
       flex-wrap: wrap;
       margin-bottom: 3rem;
     }
-
     .filtro-btn {
       padding: 8px 24px;
       border-radius: 50px;
@@ -364,13 +288,11 @@
       color: var(--crema);
     }
 
-    /* Grid de tarjetas de productos */
     .productos-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 2rem;
     }
-
     .producto-card {
       background: #fff;
       border-radius: var(--radio);
@@ -383,8 +305,6 @@
       transform: translateY(-8px);
       box-shadow: 0 20px 50px rgba(94,97,54,0.18);
     }
-
-    /* Área de imagen / emoji del producto */
     .producto-img {
       background: var(--rosado);
       height: 200px;
@@ -395,12 +315,9 @@
       position: relative;
       overflow: hidden;
     }
-
-    /* Badge de categoría */
     .producto-badge {
       position: absolute;
-      top: 14px;
-      right: 14px;
+      top: 14px; right: 14px;
       background: var(--verde);
       color: var(--crema);
       font-size: 0.65rem;
@@ -410,37 +327,30 @@
       border-radius: 50px;
       font-weight: 600;
     }
-
     .producto-body { padding: 1.5rem; }
-
     .producto-nombre {
       font-family: var(--font-titulo);
       font-size: 1.35rem;
       color: var(--verde);
       margin-bottom: 0.4rem;
     }
-
     .producto-desc {
       font-size: 0.82rem;
       color: #888;
       margin-bottom: 1rem;
       line-height: 1.5;
     }
-
     .producto-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
-
     .producto-precio {
       font-family: var(--font-titulo);
       font-size: 1.5rem;
       color: var(--dorado);
       font-weight: 600;
     }
-
-    /* Botón de pedir (dentro de la tarjeta) */
     .btn-pedir {
       background: var(--rosado);
       color: var(--verde);
@@ -457,14 +367,8 @@
     }
     .btn-pedir:hover { background: var(--verde); color: var(--crema); }
 
-    /* ============================================================
-       SECCIÓN: SOBRE NOSOTROS
-       Edita el texto en el HTML dentro de la sección #nosotros
-       ============================================================ */
-    #nosotros {
-      background: var(--rosado);
-    }
-
+    /* SOBRE NOSOTROS */
+    #nosotros { background: var(--rosado); }
     .nosotros-wrap {
       max-width: 1200px;
       margin: 0 auto;
@@ -474,26 +378,20 @@
       gap: 6rem;
       align-items: center;
     }
-
     .nosotros-visual {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-
-    /* Cuadro decorativo detrás de la imagen */
     .nosotros-visual::before {
       content: '';
       position: absolute;
-      width: 85%;
-      height: 85%;
+      width: 85%; height: 85%;
       border: 3px solid var(--verde);
       border-radius: var(--radio);
-      top: -20px;
-      left: -20px;
+      top: -20px; left: -20px;
     }
-
     .nosotros-box {
       background: var(--crema);
       border-radius: var(--radio);
@@ -502,39 +400,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 9rem;
       position: relative;
       box-shadow: var(--sombra);
+      overflow: hidden;
     }
-
-    /* Estadísticas debajo de la imagen */
-    .stats {
-      display: flex;
-      gap: 2rem;
-      margin-top: 2rem;
+    .nosotros-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
-
-    .stat {
-      text-align: center;
-    }
-
-    .stat-num {
-      font-family: var(--font-titulo);
-      font-size: 2.5rem;
-      color: var(--verde);
-      font-weight: 600;
-      line-height: 1;
-    }
-
-    .stat-label {
-      font-size: 0.72rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #7a6b66;
-    }
-
-    .nosotros-texto { }
-
     .nosotros-historia {
       font-size: 0.95rem;
       color: #6b5e5a;
@@ -542,44 +416,18 @@
       line-height: 1.9;
     }
 
-    /* Lista de valores del negocio */
-    .nosotros-lista {
-      list-style: none;
-      margin-top: 1.5rem;
-    }
-
-    .nosotros-lista li {
-      padding: 0.6rem 0;
-      border-bottom: 1px solid rgba(94,97,54,0.15);
-      font-size: 0.9rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      color: var(--verde);
-      font-weight: 600;
-    }
-
-    .nosotros-lista li span { font-size: 1.2rem; }
-
-    /* ============================================================
-       SECCIÓN: CONTACTO Y REDES SOCIALES
-       Para agregar/quitar una red social, agrega o borra
-       un bloque .red-card en el HTML
-       ============================================================ */
+    /* CONTACTO Y REDES */
     .contacto-wrap {
       max-width: 800px;
       margin: 0 auto;
       text-align: center;
     }
-
     .redes-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
       gap: 1.5rem;
       margin-top: 3rem;
     }
-
-    /* Tarjeta de red social */
     .red-card {
       background: #fff;
       border-radius: var(--radio);
@@ -598,10 +446,8 @@
       transform: translateY(-6px);
       box-shadow: 0 20px 50px rgba(94,97,54,0.18);
     }
-
     .red-icono {
-      width: 56px;
-      height: 56px;
+      width: 56px; height: 56px;
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -609,29 +455,21 @@
       font-size: 1.5rem;
       color: #fff;
     }
-
-    /* Colores individuales de cada red — edítalos si cambias de red */
     .red-icono.instagram { background: linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); }
     .red-icono.facebook  { background: #1877f2; }
     .red-icono.tiktok    { background: #010101; }
-    .red-icono.whatsapp  { background: #25d366; }
-
     .red-nombre {
       font-family: var(--font-titulo);
       font-size: 1.2rem;
       color: var(--verde);
     }
-
     .red-usuario {
       font-size: 0.78rem;
       color: #999;
       letter-spacing: 0.5px;
     }
 
-    /* ============================================================
-       FOOTER
-       Cambia el año y el texto del footer en el HTML
-       ============================================================ */
+    /* FOOTER */
     footer {
       background: var(--verde);
       color: rgba(254,241,222,0.8);
@@ -640,34 +478,25 @@
       font-size: 0.82rem;
       letter-spacing: 1px;
     }
-
     footer strong {
       color: var(--dorado);
       font-family: var(--font-titulo);
       font-size: 1.1rem;
     }
-
     .footer-divider {
-      width: 40px;
-      height: 1px;
+      width: 40px; height: 1px;
       background: var(--dorado);
       margin: 1rem auto;
     }
 
-    /* ============================================================
-       ANIMACIONES
-       ============================================================ */
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(30px); }
       to   { opacity: 1; transform: translateY(0); }
     }
-
     @keyframes float {
       0%, 100% { transform: translateY(0); }
-      50%       { transform: translateY(-18px); }
+      50%        { transform: translateY(-18px); }
     }
-
-    /* Clase para animación de entrada por scroll */
     .reveal {
       opacity: 0;
       transform: translateY(28px);
@@ -677,31 +506,18 @@
       opacity: 1;
       transform: translateY(0);
     }
-
-    /* Retrasos escalonados para las tarjetas */
     .reveal-delay-1 { transition-delay: 0.1s; }
     .reveal-delay-2 { transition-delay: 0.2s; }
     .reveal-delay-3 { transition-delay: 0.3s; }
-    .reveal-delay-4 { transition-delay: 0.4s; }
 
-    /* ============================================================
-       RESPONSIVO — Ajustes para pantallas pequeñas (móvil)
-       ============================================================ */
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; }
-
-      .hero-content {
-        padding: 5rem 2rem 3rem;
-        text-align: center;
-      }
+      .hero-content { padding: 5rem 2rem 3rem; text-align: center; }
       .hero-sub { margin: 0 auto 2rem; }
-
       .hero-img-wrap { min-height: 50vh; }
       .hero-vertical-text { display: none; }
-
       .nosotros-wrap { grid-template-columns: 1fr; gap: 3rem; }
       .nosotros-visual::before { display: none; }
-
       .nav-links {
         display: none;
         flex-direction: column;
@@ -715,8 +531,6 @@
       }
       .nav-links.abierto { display: flex; }
       .hamburger { display: flex; }
-
-      .stats { justify-content: center; }
     }
 
     @media (max-width: 500px) {
@@ -728,159 +542,116 @@
 </head>
 <body>
 
-  <!-- ============================================================
-       BARRA DE NAVEGACIÓN
-       Agrega o quita <li><a> para cambiar el menú
-       ============================================================ -->
+  <!-- BARRA DE NAVEGACIÓN -->
   <header>
     <nav>
-      <!-- Nombre/Logo del negocio — cámbialo aquí -->
       <a class="logo" href="#inicio">JEVO</a>
-
-      <!-- Menú principal -->
       <ul class="nav-links" id="navLinks">
         <li><a href="#inicio">Inicio</a></li>
         <li><a href="#catalogo">Catálogo</a></li>
         <li><a href="#nosotros">Nosotros</a></li>
         <li><a href="#contacto">Contacto</a></li>
       </ul>
-
-      <!-- Botón hamburguesa (solo móvil) -->
       <button class="hamburger" id="hamburger" aria-label="Menú">
         <span></span><span></span><span></span>
       </button>
     </nav>
   </header>
 
-
-  <!-- ============================================================
-       SECCIÓN HÉROE
-       Cambia el badge, título y subtítulo aquí
-       ============================================================ -->
+  <!-- SECCIÓN HÉROE -->
   <section class="hero" id="inicio">
-
     <div class="hero-content">
-      <!-- Badge pequeño encima del título -->
       <span class="hero-badge">✦ Artesanal &amp; Natural</span>
-
-      <!-- Título principal — usa <em> para texto en cursiva dorada -->
       <h1 class="hero-titulo">
         Hecho con <em>amor</em>,<br/>
         creado para tu <em>hogar</em>
       </h1>
-
-      <!-- Subtítulo descriptivo -->
       <p class="hero-sub">
-        Velas y jabones artesanales elaborados con ingredientes naturales,
+        Jabones artesanales elaborados con ingredientes naturales,
         pensados para transformar tu espacio y cuidar tu bienestar.
       </p>
-
-      <!-- Botones de acción -->
       <div class="botones">
         <a href="#catalogo" class="btn">Ver catálogo</a>
         <a href="#contacto" class="btn btn-outline">Hacer un pedido</a>
       </div>
     </div>
-
-    <!-- Panel decorativo derecho del héroe -->
     <div class="hero-img-wrap">
-      <!--
-        IMAGEN DEL HÉROE:
-        Si tienes una foto, reemplaza el emoji por:
-        <img src="tu-foto.jpg" alt="Jevo velas y jabones"
-             style="width:100%;height:100%;object-fit:cover;"/>
-      -->
-      <div class="hero-icon">🕯️</div>
-      <p class="hero-vertical-text">Jevo — Velas &amp; Jabones Artesanales</p>
+      <div class="hero-icon">🧼</div>
+      <p class="hero-vertical-text">Jevo — Jabones Artesanales</p>
     </div>
-
   </section>
 
-
-  <!-- ============================================================
-       FRANJA DE VALORES
-       Agrega, edita o elimina <div class="valor-item"> según necesites
-       ============================================================ -->
+  <!-- FRANJA DE VALORES -->
   <div class="valores">
-
     <div class="valor-item reveal">
       <div class="valor-icono">🌿</div>
-      <div class="valor-titulo">Ingredientes naturales y de calidad</div>
+      <div class="valor-titulo">Ingredientes naturales</div>
       <div class="valor-desc">Solo lo mejor de la naturaleza llega a tu hogar</div>
     </div>
-
     <div class="valor-item reveal reveal-delay-1">
       <div class="valor-icono">🤲</div>
       <div class="valor-titulo">Elaboración Artesanal</div>
       <div class="valor-desc">Cada pieza es única, hecha a mano con dedicación absoluta</div>
     </div>
-
     <div class="valor-item reveal reveal-delay-2">
       <div class="valor-icono">🏡</div>
       <div class="valor-titulo">Estética y Funcionalidad</div>
       <div class="valor-desc">Diseñamos para que tu espacio se sienta tan bien como se ve</div>
     </div>
-
     <div class="valor-item reveal reveal-delay-3">
       <div class="valor-icono">✨</div>
       <div class="valor-titulo">Pasión por el Bienestar</div>
-      <div class="valor-desc">Nacimos de una pasión, y cada pieza lleva consig un pedazo</div>
+      <div class="valor-desc">Nacimos de una pasión, y cada pieza lleva consigo un pedazo</div>
     </div>
-
   </div>
 
-  <!-- ============================================================
-       SECCIÓN: CATÁLOGO DE PRODUCTOS
-       ============================================================ -->
+  <!-- SECCIÓN CATÁLOGO -->
   <section id="catalogo">
     <div class="seccion">
-
       <span class="seccion-label reveal">Nuestros productos</span>
       <h2 class="seccion-titulo reveal">Catálogo <em>Jevo</em></h2>
       <p class="seccion-desc reveal">
-        Cada pieza es única. Selecciona la categoría que te interese
-        y encuentra el producto perfecto para ti o para regalar a alguien especial.
+        Cada pieza es única. Explora nuestra línea de jabones naturales
+        y encuentra el producto perfecto para ti o para regalar.
       </p>
 
-      <!-- Botones de filtro por categoría -->
+      <!-- GUÍA: Si en el futuro quieres volver a mostrar filtros de velas, solo agrega un <button class="filtro-btn" data-filtro="vela">Velas</button> -->
       <div class="filtros">
         <button class="filtro-btn activo" data-filtro="todos">Todos</button>
-        <button class="filtro-btn" data-filtro="vela">Velas</button>
+        <!-- button class="filtro-btn" data-filtro="vela">Velas</button -->
         <button class="filtro-btn" data-filtro="jabon">Jabones</button>
         <button class="filtro-btn" data-filtro="sets">Sets</button>
       </div>
 
-      <!-- =====================================================
-           GRID DE PRODUCTOS
-           Para AGREGAR: copia un bloque .producto-card completo
-           Para EDITAR: cambia nombre, descripción, precio y emoji
-           Para QUITAR: borra el bloque .producto-card
-           El atributo data-categoria debe ser "vela" o "jabon"
-           ===================================================== -->
       <div class="productos-grid" id="productosGrid">
 
-        <!-- ——— PRODUCTO 1 ——— -->
-        <div class="producto-card reveal" data-categoria="vela">
-          <div class="producto-img" style="background:#e8d5b5;">
-            🥥
-            <span class="producto-badge">Aromática</span>
-          </div>
-          <div class="producto-body">
-            <h3 class="producto-nombre">Vela de Coco</h3>
-            <p class="producto-desc">Aroma relajante ideal para meditación y descanso. Cera natural de Coco.</p>
-            <div class="producto-footer">
-              <!-- Cambia el precio aquí -->
-              <span class="producto-precio">Q55.00</span>
-              <button class="btn-pedir" onclick="pedirProducto('Vela de de Coco')">Pedir</button>
+        <!-- ========================================================== -->
+        <!-- 🕯️ SECCIÓN DE VELAS (OCULTAS TEMPORALMENTE)                 -->
+        <!-- GUÍA: Si en el futuro vuelves a vender velas, simplemente   -->
+        <!-- borra el atributo `style="display: none;"` de aquí abajo.    -->
+        <!-- ========================================================== -->
+        <div style="display: none;">
+          <!-- Aquí guardamos tus tarjetas de velas para que no se pierdan -->
+          
+          <div class="producto-card" data-categoria="vela">
+            <div class="producto-img" style="background:#e8d5b5;">
+              🥥 
+              <span class="producto-badge">No Disponible</span>
+            </div>
+            <div class="producto-body">
+              <h3 class="producto-nombre">Vela de Coco</h3>
+              <p class="producto-desc">Aroma relajante ideal para meditación.</p>
+              <div class="producto-footer">
+                <span class="producto-precio">Q55.00</span>
+                <button class="btn-pedir" onclick="pedirProducto('Vela de Coco')">Pedir</button>
+              </div>
             </div>
           </div>
-        </div>
-
-        <!-- ——— PRODUCTO 2 ——— 
-        <div class="producto-card reveal reveal-delay-1" data-categoria="vela">
+            
+          <div class="producto-card" data-categoria="vela">
           <div class="producto-img">
             🌹
-            <span class="producto-badge">Aromática</span>
+            <span class="producto-badge">No Disponible</span>
           </div>
           <div class="producto-body">
             <h3 class="producto-nombre">Vela de Rosas</h3>
@@ -890,13 +661,12 @@
               <button class="btn-pedir" onclick="pedirProducto('Vela  de Rosas')">Pedir</button>
             </div>
           </div>
-        </div>-->
+        </div>
 
-        <!-- ——— PRODUCTO 3 ——— -->
-        <div class="producto-card reveal reveal-delay-2" data-categoria="vela">
+          <div class="producto-card" data-categoria="vela">
           <div class="producto-img" style="background:#e8d5b5;">
             🍊
-            <span class="producto-badge">Aromática</span>
+            <span class="producto-badge">No Disponible</span>
           </div>
           <div class="producto-body">
             <h3 class="producto-nombre">Vela de Mandarina</h3>
@@ -907,11 +677,11 @@
             </div>
           </div>
         </div>
-                <!-- ——— PRODUCTO 4 ———
-        <div class="producto-card reveal reveal-delay-2" data-categoria="vela">
+
+          <div class="producto-card" data-categoria="vela">
           <div class="producto-img" style="background:#e8d5b5;">
             🪵
-            <span class="producto-badge">Aromática</span>
+            <span class="producto-badge">No Disponible</span>
           </div>
           <div class="producto-body">
             <h3 class="producto-nombre">Vela de Canela</h3>
@@ -921,12 +691,12 @@
               <button class="btn-pedir" onclick="pedirProducto('Vela de Canela')">Pedir</button>
             </div>
           </div>
-        </div> -->
-        <!-- ——— PRODUCTO 5 ——— -->
-        <div class="producto-card reveal reveal-delay-2" data-categoria="vela">
+        </div> 
+
+          <div class="producto-card" data-categoria="vela">
           <div class="producto-img" style="background:#e8d5b5;">
             🍏
-            <span class="producto-badge">Aromática</span>
+            <span class="producto-badge">No Disponible</span>
           </div>
           <div class="producto-body">
             <h3 class="producto-nombre">Vela de Manzana y Canela</h3>
@@ -938,11 +708,10 @@
           </div>
         </div>
 
-                <!-- ——— PRODUCTO 5.0 ——— -->
-        <div class="producto-card reveal reveal-delay-2" data-categoria="vela">
+          <div class="producto-card" data-categoria="vela">
           <div class="producto-img" style="background:#e8d5b5;">
             🍑
-            <span class="producto-badge">Aromática</span>
+            <span class="producto-badge">No Disponible</span>
           </div>
           <div class="producto-body">
             <h3 class="producto-nombre">Vela de Durazno</h3>
@@ -954,11 +723,10 @@
           </div>
         </div>
 
-                <!-- ——— PRODUCTO 5.1 ——— -->
-        <div class="producto-card reveal reveal-delay-2" data-categoria="vela">
+          <div class="producto-card" data-categoria="vela">
           <div class="producto-img" sstyle="background:#f5e6f5;">
             🌹
-            <span class="producto-badge">Decorativa</span>
+            <span class="producto-badge">No Disponible</span>
           </div>
           <div class="producto-body">
             <h3 class="producto-nombre">Vela Estilo Flor</h3>
@@ -970,11 +738,10 @@
           </div>
         </div>
 
-                <!-- ——— PRODUCTO 5.2 ——— -->
-        <div class="producto-card reveal reveal-delay-2" data-categoria="vela">
+          <div class="producto-card" data-categoria="vela">
           <div class="producto-img" style="background:#e8d5b5;">
             💫
-            <span class="producto-badge">Decorativa</span>
+            <span class="producto-badge">No Disponible</span>
           </div>
           <div class="producto-body">
             <h3 class="producto-nombre">Vela Estilo Curley</h3>
@@ -986,11 +753,10 @@
           </div>
         </div>
 
-                <!-- ——— PRODUCTO 5.3 ——— -->
-        <div class="producto-card reveal reveal-delay-2" data-categoria="vela">
+          <div class="producto-card" data-categoria="vela">
           <div class="producto-img" style="background:#e8d5b5;">
             🧊
-            <span class="producto-badge">Decorativa</span>
+            <span class="producto-badge">No Disponible</span>
           </div>
           <div class="producto-body">
             <h3 class="producto-nombre">Vela Cúbica</h3>
@@ -1001,24 +767,62 @@
             </div>
           </div>
         </div>
+          <!-- (Las demás velas siguen protegidas y ocultas aquí dentro) -->
+        </div>
 
-        <!-- ——— PRODUCTO 6.1 ——— -->
+
+        <!-- ========================================================== -->
+        <!-- 🎁 SETS / COLECCIÓN DE TEMPORADA                            -->
+        <!-- GUÍA: Aquí puedes cambiar fácilmente los productos por      -->
+        <!-- temporada (Ej: Navidad, San Valentín, Día de la Madre)     -->
+        <!-- ========================================================== -->
+        
+        <!-- INICIO BLOQUE TEMPORADA -->
+                    <div class="producto-card reveal" data-categoria="sets">
+          <div class="producto-img" style="background:#f5e6f5;">
+            🍬
+            <span class="producto-badge">Set</span>
+          </div>
+          <div class="producto-body">
+            <h3 class="producto-nombre">Mini Combo Dulces Navideños</h3>
+            <p class="producto-desc">4 jabones (Menta, Naranja y 2 Jengibre)</p>
+            <div class="producto-footer">
+              <span class="producto-precio">Q30.00</span>
+              <button class="btn-pedir" onclick="pedirProducto('Combo Dulces Navideños')">Pedir</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="producto-card reveal" data-categoria="sets">
+          <div class="producto-img" style="background:#f5e6f5;">
+            🎄
+            <span class="producto-badge">Set</span>
+          </div>
+          <div class="producto-body">
+            <h3 class="producto-nombre">Combo Navideño</h3>
+            <p class="producto-desc">3 jabones decorativos (Árbol de Cedro, Muñeco de Jengibre y Copo de Nieve) + Luffa exfoliante natural.</p>
+            <div class="producto-footer">
+              <span class="producto-precio">Q55.00</span>
+              <button class="btn-pedir" onclick="pedirProducto('Combo Navideño')">Pedir</button>
+            </div>
+          </div>
+        </div>
+
         <div class="producto-card reveal" data-categoria="sets">
           <div class="producto-img" style="background:#f5e6f5;">
             💐
             <span class="producto-badge">Set</span>
           </div>
           <div class="producto-body">
-            <h3 class="producto-nombre">Set Bloom Garden</h3>
-            <p class="producto-desc">Vela + Jabón decorativo Aroma a Rosas</p>
+            <h3 class="producto-nombre">Combo Bloom Garden</h3>
+            <p class="producto-desc">Jabón decorativo Aroma a Rosas + Luffa Exfoliante</p>
             <div class="producto-footer">
               <span class="producto-precio">Q65.00</span>
               <button class="btn-pedir" onclick="pedirProducto('Set Bloom Garden')">Pedir</button>
             </div>
           </div>
         </div>
-        
-<!-- ——— PRODUCTO 6.0 ——— -->
+
         <div class="producto-card reveal" data-categoria="sets">
           <div class="producto-img" style="background:#fff3cd;">
             🌴
@@ -1026,15 +830,20 @@
           </div>
           <div class="producto-body">
             <h3 class="producto-nombre">Set Playa de Coco</h3>
-            <p class="producto-desc">Vela Aromática de Coco + Jabón de Coco</p>
+            <p class="producto-desc">Jabón de Coco + Esponja exfoliante natural</p>
             <div class="producto-footer">
               <span class="producto-precio">Q70.00</span>
-              <button class="btn-pedir" onclick="pedirProducto('Set Bloom Garden')">Pedir</button>
+              <button class="btn-pedir" onclick="pedirProducto('Set Playa de Coco')">Pedir</button>
             </div>
           </div>
         </div>
-        
-        <!-- ——— PRODUCTO 7 ——— -->
+
+        <!-- FIN BLOQUE TEMPORADA -->
+
+
+        <!-- ========================================================== -->
+        <!-- 🧼 LÍNEA PERMANENTE DE JABONES NATURALES                   -->
+        <!-- ========================================================== -->
         <div class="producto-card reveal reveal-delay-1" data-categoria="jabon">
           <div class="producto-img" style="background:#e8f5e9;">
             🌿
@@ -1042,7 +851,7 @@
           </div>
           <div class="producto-body">
             <h3 class="producto-nombre">Jabón de Menta</h3>
-            <p class="producto-desc">Refrescante y antiséptico. Estimula la circulación y revitaliza. Ideal para piel grasa o cansada.</p>
+            <p class="producto-desc">Refrescante y antiséptico. Estimula la circulación y revitaliza.</p>
             <div class="producto-footer">
               <span class="producto-precio">Q20.00</span>
               <button class="btn-pedir" onclick="pedirProducto('Jabón de Menta')">Pedir</button>
@@ -1050,7 +859,6 @@
           </div>
         </div>
 
-        <!-- ——— PRODUCTO 8 ——— -->
         <div class="producto-card reveal reveal-delay-2" data-categoria="jabon">
           <div class="producto-img" style="background:#fff3cd;">
             🍯
@@ -1058,7 +866,7 @@
           </div>
           <div class="producto-body">
             <h3 class="producto-nombre">Jabón de Miel y Cúrcuma</h3>
-            <p class="producto-desc">Iluminador y antioxidante. Combate impurezas y suaviza. Ideal para piel opaca o con acné.</p>
+            <p class="producto-desc">Iluminador y antioxidante. Combate impurezas y suaviza.</p>
             <div class="producto-footer">
               <span class="producto-precio">Q20.00</span>
               <button class="btn-pedir" onclick="pedirProducto('Jabón de Miel y Cúrcuma')">Pedir</button>
@@ -1066,7 +874,6 @@
           </div>
         </div>
 
-        <!-- ——— PRODUCTO 9 ——— -->
         <div class="producto-card reveal reveal-delay-2" data-categoria="jabon">
           <div class="producto-img">
             ☕
@@ -1074,7 +881,7 @@
           </div>
           <div class="producto-body">
             <h3 class="producto-nombre">Jabón de Café y Canela</h3>
-            <p class="producto-desc">Exfoliante y reafirmante. Activa la circulación y reduce celulitis. Ideal para todo tipo de piel.</p>
+            <p class="producto-desc">Exfoliante y reafirmante. Activa la circulación y reduce celulitis.</p>
             <div class="producto-footer">
               <span class="producto-precio">Q88.00</span>
               <button class="btn-pedir" onclick="pedirProducto('Jabón de Café y Canela')">Pedir</button>
@@ -1082,7 +889,6 @@
           </div>
         </div>
 
-        <!-- ——— PRODUCTO 10 ——— -->
         <div class="producto-card reveal reveal-delay-2" data-categoria="jabon">
           <div class="producto-img" style="background:#fff3cd;">
             🍵
@@ -1090,7 +896,7 @@
           </div>
           <div class="producto-body">
             <h3 class="producto-nombre">Jabón de Manzanilla con Avena</h3>
-            <p class="producto-desc">Calmante y antiinflamatorio. Alivia irritaciones y suaviza. Ideal para piel sensible o delicada.</p>
+            <p class="producto-desc">Calmante y antiinflamatorio. Alivia irritaciones y suaviza.</p>
             <div class="producto-footer">
               <span class="producto-precio">Q20.00</span>
               <button class="btn-pedir" onclick="pedirProducto('Jabón de Manzanilla con Avena')">Pedir</button>
@@ -1098,7 +904,6 @@
           </div>
         </div>
 
-                <!-- ——— PRODUCTO 11 ——— -->
         <div class="producto-card reveal reveal-delay-2" data-categoria="jabon">
           <div class="producto-img" style="background:#fff3cd;">
             ⛏️
@@ -1106,7 +911,7 @@
           </div>
           <div class="producto-body">
             <h3 class="producto-nombre">Jabón de Carbón Activado</h3>
-            <p class="producto-desc">Desintoxicante profundo. Elimina puntos negros y absorbe grasa. Ideal para piel grasa o mixta.</p>
+            <p class="producto-desc">Desintoxicante profundo. Elimina puntos negros y absorbe grasa.</p>
             <div class="producto-footer">
               <span class="producto-precio">Q20.00</span>
               <button class="btn-pedir" onclick="pedirProducto('Jabón de Carbón Activado')">Pedir</button>
@@ -1114,7 +919,6 @@
           </div>
         </div>
 
-                <!-- ——— PRODUCTO 12 ——— -->
         <div class="producto-card reveal reveal-delay-2" data-categoria="jabon">
           <div class="producto-img">
             🪵
@@ -1122,15 +926,14 @@
           </div>
           <div class="producto-body">
             <h3 class="producto-nombre">Jabón de Avena y Canela</h3>
-            <p class="producto-desc">Exfoliante suave y revitalizante. Remueve células muertas y reconforta. Ideal para piel normal.</p>
+            <p class="producto-desc">Exfoliante suave y revitalizante. Remueve células muertas.</p>
             <div class="producto-footer">
               <span class="producto-precio">Q20.00</span>
               <button class="btn-pedir" onclick="pedirProducto('Jabón de Avena y Canela')">Pedir</button>
             </div>
           </div>
         </div>
-        
-        <!-- ——— PRODUCTO 13 ——— -->
+
         <div class="producto-card reveal reveal-delay-2" data-categoria="jabon">
           <div class="producto-img" style="background:#fff3cd;">
             🍚
@@ -1138,7 +941,7 @@
           </div>
           <div class="producto-body">
             <h3 class="producto-nombre">Jabón de Arroz con Leche</h3>
-            <p class="producto-desc">Aclarante y nutritivo. Unifica el tono y suaviza la textura. Ideal para piel con manchas.</p>
+            <p class="producto-desc">Aclarante y nutritivo. Unifica el tono y suaviza la textura.</p>
             <div class="producto-footer">
               <span class="producto-precio">Q20.00</span>
               <button class="btn-pedir" onclick="pedirProducto('Jabón de Arroz con Leche')">Pedir</button>
@@ -1146,15 +949,14 @@
           </div>
         </div>
 
-        <!-- ——— PRODUCTO 14 ——— -->
         <div class="producto-card reveal reveal-delay-2" data-categoria="jabon">
-           <div class="producto-img" style="background:#e8d5b5;">
+          <div class="producto-img" style="background:#e8d5b5;">
             🥥
             <span class="producto-badge">Aromático</span>
           </div>
           <div class="producto-body">
             <h3 class="producto-nombre">Jabón Aroma Coco</h3>
-            <p class="producto-desc">Hidratación intensiva y protección. Deja la piel sedosa y radiante. Ideal para piel muy seca.</p>
+            <p class="producto-desc">Hidratación intensiva y protección. Deja la piel sedosa.</p>
             <div class="producto-footer">
               <span class="producto-precio">Q20.00</span>
               <button class="btn-pedir" onclick="pedirProducto('Jabón Aroma Coco')">Pedir</button>
@@ -1162,7 +964,6 @@
           </div>
         </div>
 
-        <!-- ——— PRODUCTO 15 ——— -->
         <div class="producto-card reveal reveal-delay-2" data-categoria="jabon">
           <div class="producto-img">
             🫚
@@ -1170,7 +971,7 @@
           </div>
           <div class="producto-body">
             <h3 class="producto-nombre">Jabón de Jengibre</h3>
-            <p class="producto-desc">Energizante y purificante. Propiedades antiinflamatorias que mejoran la elasticidad. Ideal para piel madura.</p>
+            <p class="producto-desc">Energizante y purificante. Propiedades antiinflamatorias.</p>
             <div class="producto-footer">
               <span class="producto-precio">Q20.00</span>
               <button class="btn-pedir" onclick="pedirProducto('Jabón de Jengibre')">Pedir</button>
@@ -1178,23 +979,6 @@
           </div>
         </div>
 
-        <!-- ——— PRODUCTO 16 ——— 
-        <div class="producto-card reveal reveal-delay-2" data-categoria="jabon">
-          <div class="producto-img" style="background:#fff3cd;">
-            🍊
-            <span class="producto-badge">Arómatico</span>
-          </div>
-          <div class="producto-body">
-            <h3 class="producto-nombre">Jabón Aroma Mandarina</h3>
-            <p class="producto-desc">Vitamina C y frescura. Aporta luminosidad y energía natural. Ideal para piel mixta.</p>
-            <div class="producto-footer">
-              <span class="producto-precio">Q20.00</span>
-              <button class="btn-pedir" onclick="pedirProducto('Jabón Aroma Mandarina')">Pedir</button>
-            </div>
-          </div>
-        </div> -->
-
-                <!-- ——— PRODUCTO 17 ——— -->
         <div class="producto-card reveal reveal-delay-2" data-categoria="jabon">
           <div class="producto-img" style="background:#e8f5e9;">
             🏖️
@@ -1202,7 +986,7 @@
           </div>
           <div class="producto-body">
             <h3 class="producto-nombre">Jabón Big Fresh</h3>
-            <p class="producto-desc">Hidratación con diseño botánico. Suaviza la textura y embellece tu baño. Ideal para piel normal.</p>
+            <p class="producto-desc">Hidratación con diseño botánico. Suaviza la textura y embellece tu baño.</p>
             <div class="producto-footer">
               <span class="producto-precio">Q40.00</span>
               <button class="btn-pedir" onclick="pedirProducto('Jabón Big Fresh')">Pedir</button>
@@ -1210,7 +994,6 @@
           </div>
         </div>
 
-                <!-- ——— PRODUCTO 18 ——— -->
         <div class="producto-card reveal reveal-delay-2" data-categoria="jabon">
           <div class="producto-img" style="background:#e8f5e9;">
             🫧
@@ -1218,7 +1001,7 @@
           </div>
           <div class="producto-body">
             <h3 class="producto-nombre">Jabón Kids Clean</h3>
-            <p class="producto-desc">Diversión y limpieza suave. PH neutro para proteger la barrera cutánea. Ideal para piel sensible.</p>
+            <p class="producto-desc">Diversión y limpieza suave. pH neutro para proteger la piel.</p>
             <div class="producto-footer">
               <span class="producto-precio">Q15.00</span>
               <button class="btn-pedir" onclick="pedirProducto('Jabón Kids Clean')">Pedir</button>
@@ -1226,7 +1009,6 @@
           </div>
         </div>
 
-                <!-- ——— PRODUCTO 19 ——— -->
         <div class="producto-card reveal reveal-delay-2" data-categoria="jabon">
           <div class="producto-img">
             🌹
@@ -1234,7 +1016,7 @@
           </div>
           <div class="producto-body">
             <h3 class="producto-nombre">Jabón Rosie Garden</h3>
-            <p class="producto-desc">Tonificante y regenerador. Equilibra el pH y brinda suavidad. Ideal para piel seca o sensible.</p>
+            <p class="producto-desc">Tonificante y regenerador. Equilibra el pH y brinda suavidad.</p>
             <div class="producto-footer">
               <span class="producto-precio">Q15.00</span>
               <button class="btn-pedir" onclick="pedirProducto('Jabón Rosie Garden')">Pedir</button>
@@ -1242,7 +1024,6 @@
           </div>
         </div>
 
-                <!-- ——— PRODUCTO 20 ——— -->
         <div class="producto-card reveal reveal-delay-2" data-categoria="jabon">
           <div class="producto-img" style="background:#f5e6f5;">
             🐾
@@ -1250,7 +1031,7 @@
           </div>
           <div class="producto-body">
             <h3 class="producto-nombre">Jabón Pet Lovers</h3>
-            <p class="producto-desc">Humectación profunda y diseño tierno. Limpia delicadamente dejando suavidad total. Ideal para todo tipo de piel.</p>
+            <p class="producto-desc">Humectación profunda y diseño tierno. Limpia delicadamente.</p>
             <div class="producto-footer">
               <span class="producto-precio">Q15.00</span>
               <button class="btn-pedir" onclick="pedirProducto('Jabón Pet Lovers')">Pedir</button>
@@ -1258,105 +1039,37 @@
           </div>
         </div>
 
-                <!-- ——— PRODUCTO 21 ——— 
-        <div class="producto-card reveal reveal-delay-2" data-categoria="jabon">
-          <div class="producto-img" style="background:#fff3cd;">
-            🍑
-            <span class="producto-badge">Aromático</span>
-          </div>
-          <div class="producto-body">
-            <h3 class="producto-nombre">Jabón Aroma Durazno</h3>
-            <p class="producto-desc">Suavizante y aterciopelado. Hidrata profundamente con un aroma dulce. Ideal para piel normal a seca.</p>
-            <div class="producto-footer">
-              <span class="producto-precio">Q20.00</span>
-              <button class="btn-pedir" onclick="pedirProducto('Jabón Aroma Durazno')">Pedir</button>
-            </div>
-          </div>
-        </div>-->
-
-      </div><!-- /productos-grid -->
+      </div>
     </div>
   </section>
 
-   <!-- ============================================================
-       SECCIÓN: SOBRE NOSOTROS
-       Edita la historia, las estadísticas y la lista de valores aquí
-       ============================================================ -->
+  <!-- SECCIÓN SOBRE NOSOTROS -->
   <section id="nosotros">
     <div class="nosotros-wrap">
-
-      <!-- Visual decorativo izquierdo -->
       <div class="nosotros-visual reveal">
-        <div class="nosotros-box"><img src="images/JEVO.png" width="390px" height="400px"></div>
+        <div class="nosotros-box"><img src="images/JEVO.png" alt="Logo Jevo"></div>
       </div>
-
-      <!-- Texto de historia y valores -->
       <div class="nosotros-texto reveal reveal-delay-2">
         <span class="seccion-label">Nuestra historia</span>
         <h2 class="seccion-titulo" style="margin-bottom:1.5rem;">
           Sobre <em>Jevo</em>
         </h2>
-
-        <!-- PÁRRAFOS DE HISTORIA — edítalos libremente -->
         <p class="nosotros-historia">
-          Jevo no nació en una oficina corporativa, sino del entusiasmo 
-          y la visión de un proyecto escolar en el curso de emprendimiento. 
-          Lo que comenzó como un desafío académico en 2025, pronto se 
-          transformó en algo mucho más profundo. Al investigar el mercado 
-          en Guatemala, identificamos una necesidad latente: las personas 
-          buscaban cuidar su piel con ingredientes naturales para combatir 
-          afecciones, pero se enfrentaban a productos industriales llenos 
-          de químicos o a opciones artesanales de precios poco accesibles.
-          <br>
-          Entendimos que había un potencial enorme para unir dos mundos: 
-          la cosmética natural y la decoración funcional. 
-          Así fue como decidimos que Jevo no se quedaría en un papel; decidimos 
-          darle vida propia para ofrecer una alternativa real, honesta y de 
-          alta calidad para quienes buscan un estilo de vida más consciente.
-          <br>
-          En Jevo, nos dedicamos a la producción y distribución de velas aromáticas 
-          y decorativas y jabones artesanales diseñados para transformar 
-          tu entorno y cuidar tu cuerpo. Creemos que un objeto decorativo no 
-          solo debe ser bello a la vista,  sino también funcional y beneficioso 
-          para tu bienestar integral.
-          </p>
-          <p class="nosotros-historia">
-          Nuestra filosofía se basa en tres pilares fundamentales:
-          <strong>Calidad Natural: </strong>Seleccionamos cuidadosamente ingredientes orgánicos
-          y sostenibles para evitar alergias y promover una piel saludable.
-          <br>
-          <strong>Compromiso Local: </strong>Nacimos con la meta de ser un referente en el mercado 
-          guatemalteco, ofreciendo precios favorables sin sacrificar nunca la 
-          excelencia de nuestros insumos.
-          <br>
-          <strong>Sostenibilidad Real: </strong>Cada paso de nuestra producción y empaque está 
-          pensado para minimizar el impacto ambiental, inspirando un estilo de 
-          vida que respeta al planeta.
-          </p>
-          <p class="nosotros-historia">
-          <strong>Misión: </strong> Elaborar y comercializar productos de alta calidad, utilizando 
-          ingredientes orgánicos y sostenibles para brindar a nuestros clientes una 
-          experiencia única, elaborada con pasión y dedicación.
-          <strong>Visión: </strong> Convertirnos en la marca líder y referente en productos de bienestar
-          y decoración en la región, reconocida por nuestra innovación constante y 
-          compromiso inquebrantable con la salud de nuestros clientes.
+          Todo comenzó como un proyecto escolar del curso de emprendimiento. 
+          Lo que inició como una idea, rápidamente demostró ser un negocio 
+          con corazón y potencial real — y decidimos crecer.
         </p>
         <p class="nosotros-historia">
-          Nos inspira la <strong>Misión: </strong> y el 
-          <strong>Visión: </strong>. Cada vela y cada 
-          jabón que hacemos lleva nuestra energía, cuidado y el deseo de que 
+          Nos inspira la <strong>decoración del hogar</strong> y el 
+          <strong>bienestar de nuestros clientes</strong>. Cada jabón 
+          que hacemos lleva nuestra energía, cuidado y el deseo de que 
           quien lo reciba sienta algo especial.
         </p>
       </div>
-
     </div>
   </section>
 
-  <!-- ============================================================
-       SECCIÓN: CONTACTO Y REDES SOCIALES
-       Para agregar una red: copia un bloque .red-card
-       Cambia el href, el icono fa-*, el color de .red-icono y el texto
-       ============================================================ -->
+  <!-- SECCIÓN CONTACTO Y REDES -->
   <section id="contacto">
     <div class="seccion">
       <div class="contacto-wrap">
@@ -1368,85 +1081,40 @@
         </p>
 
         <div class="redes-grid">
-
-          <!-- ——— INSTAGRAM ——— -->
-          <!-- Cambia href por tu perfil real de Instagram -->
-          <a class="red-card reveal"
-             href="https://instagram.com/somos.jevo"
-             target="_blank" rel="noopener">
-            <div class="red-icono instagram">
-              <i class="fa-brands fa-instagram"></i>
-            </div>
+          <a class="red-card reveal" href="https://instagram.com/somos.jevo" target="_blank" rel="noopener">
+            <div class="red-icono instagram"><i class="fa-brands fa-instagram"></i></div>
             <div class="red-nombre">Instagram</div>
-            <!-- Cambia el nombre de usuario aquí -->
             <div class="red-usuario">@somos.jevo</div>
           </a>
 
-          <!-- ——— FACEBOOK ——— -->
-          <!-- Cambia href por tu página de Facebook -->
-          <a class="red-card reveal reveal-delay-1"
-             href="https://www.facebook.com/profile.php?id=61584221692465"
-             target="_blank" rel="noopener">
-            <div class="red-icono facebook">
-              <i class="fa-brands fa-facebook-f"></i>
-            </div>
+          <a class="red-card reveal reveal-delay-1" href="https://www.facebook.com/profile.php?id=61584221692465" target="_blank" rel="noopener">
+            <div class="red-icono facebook"><i class="fa-brands fa-facebook-f"></i></div>
             <div class="red-nombre">Facebook</div>
             <div class="red-usuario">Jevo Oficial</div>
           </a>
 
-          <!-- ——— TIKTOK ——— -->
-          <!-- Cambia href por tu perfil de TikTok -->
-          <a class="red-card reveal reveal-delay-2"
-             href="https://tiktok.com/@somos.jevo"
-             target="_blank" rel="noopener">
-            <div class="red-icono tiktok">
-              <i class="fa-brands fa-tiktok"></i>
-            </div>
+          <a class="red-card reveal reveal-delay-2" href="https://tiktok.com/@somos.jevo" target="_blank" rel="noopener">
+            <div class="red-icono tiktok"><i class="fa-brands fa-tiktok"></i></div>
             <div class="red-nombre">TikTok</div>
             <div class="red-usuario">@somos.jevo</div>
           </a>
-
-          <!--
-            ——— AGREGAR WHATSAPP (opcional) ———
-            Descomenta este bloque y cambia el número (CON código de país)
-            <a class="red-card reveal reveal-delay-3"
-               href="https://wa.me/502XXXXXXXX"
-               target="_blank" rel="noopener">
-              <div class="red-icono whatsapp">
-                <i class="fa-brands fa-whatsapp"></i>
-              </div>
-              <div class="red-nombre">WhatsApp</div>
-              <div class="red-usuario">+502 XXXX XXXX</div>
-            </a>
-          -->
-
         </div>
       </div>
     </div>
   </section>
 
-
-  <!-- ============================================================
-       FOOTER
-       Cambia el año, slogan o links si los necesitas
-       ============================================================ -->
+  <!-- FOOTER -->
   <footer>
     <strong>JEVO</strong>
     <div class="footer-divider"></div>
-    <p>Velas &amp; Jabones Artesanales · Hecho con amor en Guatemala</p>
+    <p>Jabones Artesanales · Hecho con amor en Guatemala</p>
     <p style="margin-top:0.5rem;opacity:0.5;font-size:0.72rem;">
       &copy; Desde 2025. Todos los derechos reservados.
     </p>
   </footer>
 
-
-  <!-- ============================================================
-       JAVASCRIPT
-       ============================================================ -->
+  <!-- SCRIPT -->
   <script>
-    // ——————————————————————————————————————————————
-    // MENÚ HAMBURGUESA (móvil)
-    // ——————————————————————————————————————————————
     const hamburger = document.getElementById('hamburger');
     const navLinks  = document.getElementById('navLinks');
 
@@ -1455,7 +1123,6 @@
       navLinks.classList.toggle('abierto');
     });
 
-    // Cierra el menú al hacer click en un link
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         hamburger.classList.remove('open');
@@ -1463,43 +1130,29 @@
       });
     });
 
-
-    // ——————————————————————————————————————————————
-    // ANIMACIÓN DE ENTRADA AL HACER SCROLL
-    // Agrega la clase .reveal a cualquier elemento
-    // que quieras que aparezca animado al hacer scroll
-    // ——————————————————————————————————————————————
     const observador = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('visible');
-          observador.unobserve(entry.target); // Se anima solo una vez
+          observador.unobserve(entry.target);
         }
       });
     }, { threshold: 0.12 });
 
     document.querySelectorAll('.reveal').forEach(el => observador.observe(el));
 
-
-    // ——————————————————————————————————————————————
-    // FILTRO DE PRODUCTOS
-    // Filtra las tarjetas según la categoría seleccionada
-    // ——————————————————————————————————————————————
     const filtrosBtns = document.querySelectorAll('.filtro-btn');
     const tarjetas    = document.querySelectorAll('.producto-card');
 
     filtrosBtns.forEach(btn => {
       btn.addEventListener('click', () => {
-
-        // Marca el botón activo
         filtrosBtns.forEach(b => b.classList.remove('activo'));
         btn.classList.add('activo');
 
-        const filtro = btn.dataset.filtro; // "todos" | "vela" | "jabon"
+        const filtro = btn.dataset.filtro;
 
         tarjetas.forEach(card => {
           const cat = card.dataset.categoria;
-          // Muestra u oculta con transición suave
           if (filtro === 'todos' || cat === filtro) {
             card.style.display = '';
             setTimeout(() => card.style.opacity = '1', 10);
@@ -1508,25 +1161,13 @@
             setTimeout(() => card.style.display = 'none', 300);
           }
         });
-
       });
     });
 
-
-    // ——————————————————————————————————————————————
-    // BOTÓN "PEDIR" — Redirige a Instagram para hacer el pedido
-    // Cambia la URL de destino si prefieres WhatsApp u otra red:
-    //   WhatsApp: https://wa.me/502XXXXXXXX?text=Hola!%20Quiero%20pedir%20${nombre}
-    //   Instagram: https://instagram.com/jevo_ofc
-    // ——————————————————————————————————————————————
     function pedirProducto(nombre) {
-      const mensaje = encodeURIComponent(`¡Hola! Quiero pedir: ${nombre} 🕯️`);
-      // Cambia esta URL por la que prefieras
       const url = `https://www.instagram.com/somos.jevo/`;
       window.open(url, '_blank');
     }
-
   </script>
-
 </body>
 </html>
